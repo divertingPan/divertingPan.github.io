@@ -222,6 +222,38 @@
     .rec-card__meta { padding-top: 8px; font-size: 11px; }
   }
 
+  /* =====================================================================
+     首页最新文章：左侧封面图取代序号（桌面端 16:9，移动端 3:4）
+     ===================================================================== */
+  .roadmap--cover li {
+    grid-template-columns: 128px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .roadmap--cover .roadmap__cover {
+    position: relative;
+    display: block;
+    width: 128px;
+    height: 72px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xs);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--line) 70%, transparent) 7px 8px),
+      var(--wash);
+    text-decoration: none;
+    transition: border-color var(--motion-quick) ease;
+  }
+  .roadmap--cover .roadmap__cover:hover { border-color: var(--line-strong); }
+  .roadmap--cover .roadmap__cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s var(--ease-out-quart, ease);
+  }
+  .roadmap--cover .roadmap__cover:hover img { transform: scale(1.04); }
+
   /* ---------- 通用 ---------- */
   .dot { margin: 0 6px; color: var(--muted-2); }
   .page-head { margin-bottom: 32px; }
@@ -395,6 +427,29 @@
     .post-body h4 { font-size: 16px; }
   }
   @media (max-width: 640px) {
+    .roadmap--cover li {
+      grid-template-columns: 72px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 6px 12px;
+      align-items: start;
+      padding: 14px 0;
+    }
+    .roadmap--cover .roadmap__cover {
+      grid-row: 1 / 3;
+      width: 72px;
+      height: 96px;
+    }
+    .roadmap--cover .roadmap__main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .roadmap--cover .roadmap__time {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      margin-top: 0;
+      line-height: 18px;
+    }
     .roadmap--dated li { grid-template-columns: 3.6em minmax(0, 1fr); }
     .roadmap--dated .roadmap__time { display: none; }
     .tag-grid { grid-template-columns: 1fr 1fr; }
