@@ -148,11 +148,13 @@
     gap: 20px;
     margin: 0; padding: 0; list-style: none;
   }
-  .rec-card { min-width: 0; }
+  .rec-card { display: flex; flex-direction: column; min-width: 0; }
+  .rec-card__full,
+  .rec-card__pending { display: flex; flex-direction: column; flex: 1; height: 100%; }
   /* 服务端已经按这篇文章渲染出完整卡片时，客户端补全用的骨架就不再出现 */
   .rec-card__full + .rec-card__pending { display: none; }
   .rec-card__link {
-    display: flex; flex-direction: column;
+    display: flex; flex-direction: column; flex: 1;
     height: 100%;
     border: 1px solid var(--line);
     background: var(--paper);
