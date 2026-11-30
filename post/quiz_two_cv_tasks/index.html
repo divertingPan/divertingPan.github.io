@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <meta name="generator" content="Gridea Pro 1.3.0">
   <title>两个图像处理问题的实例以及分析思路 · 老潘家的潘老师</title>
   <meta name="description" content="这是老潘曾经做过的某个大学笔试题，代码尽可能干净简练并且能够快速解决问题，比较值得记录并且研究。尤其是第二题，在方法的设计上，对于结果的约束需要一些技巧才行，无脑用绝对误差很难行得通。
 这些题目没有标准答案和做法，这里只是抛砖引玉，欢迎进一步交流优化改进。
@@ -37,19 +37,19 @@
 <meta name="description" content="这是老潘曾经做过的某个大学笔试题，代码尽可能干净简练并且能够快速解决问题，比较值得记录并且研究。尤其是第二题，在方法的设计上，对于结果的约束需要一些技巧才行，无脑用绝对误差很难行得通。 这些题目没有标准答案和做法，这里只是抛砖引玉，欢迎进一步交流优化改进。 下面是题目和解决思路以及配套完整代码（链接：https://github.com/divertingPan/utility_roo&amp;hellip;">
 <meta name="keywords" content="老潘家的潘老师, 博客">
 <link rel="canonical" href="https://divertingpan.github.io/post/quiz_two_cv_tasks/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"两个图像处理问题的实例以及分析思路","url":"https://divertingpan.github.io/post/quiz_two_cv_tasks/","description":"这是老潘曾经做过的某个大学笔试题，代码尽可能干净简练并且能够快速解决问题，比较值得记录并且研究。尤其是第二题，在方法的设计上，对于结果的约束需要一些技巧才行，无脑用绝对误差很难行得通。 这些题目没有标准答案和做法，这里只是抛砖引玉，欢迎进一步交流优化改进。 下面是题目和解决思路以及配套完整代码（链接：https://github.com/divertingPan/utility_roo\u0026hellip;","image":"/post-images/quiz_two_cv_tasks.png","datePublished":"2022-09-23T14:41:57+08:00","dateModified":"2026-11-15T22:38:05+08:00","author":{"@type":"Person","name":"老潘家的潘老师"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"两个图像处理问题的实例以及分析思路","url":"https://divertingpan.github.io/post/quiz_two_cv_tasks/","description":"这是老潘曾经做过的某个大学笔试题，代码尽可能干净简练并且能够快速解决问题，比较值得记录并且研究。尤其是第二题，在方法的设计上，对于结果的约束需要一些技巧才行，无脑用绝对误差很难行得通。 这些题目没有标准答案和做法，这里只是抛砖引玉，欢迎进一步交流优化改进。 下面是题目和解决思路以及配套完整代码（链接：https://github.com/divertingPan/utility_roo\u0026hellip;","image":"https://divertingpan.github.io/post-images/quiz_two_cv_tasks.png","datePublished":"2022-09-23T14:41:57+08:00","dateModified":"2026-11-15T22:38:05+08:00","author":{"@type":"Person","name":"老潘家的潘老师","url":"https://divertingpan.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://divertingpan.github.io/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://divertingpan.github.io","name":"老潘家的潘老师","position":1},{"@type":"ListItem","item":"https://divertingpan.github.io/post/quiz_two_cv_tasks/","name":"两个图像处理问题的实例以及分析思路","position":2}]}</script>
 <meta property="og:title" content="两个图像处理问题的实例以及分析思路">
 <meta property="og:description" content="这是老潘曾经做过的某个大学笔试题，代码尽可能干净简练并且能够快速解决问题，比较值得记录并且研究。尤其是第二题，在方法的设计上，对于结果的约束需要一些技巧才行，无脑用绝对误差很难行得通。 这些题目没有标准答案和做法，这里只是抛砖引玉，欢迎进一步交流优化改进。 下面是题目和解决思路以及配套完整代码（链接：https://github.com/divertingPan/utility_roo&amp;hellip;">
 <meta property="og:url" content="https://divertingpan.github.io/post/quiz_two_cv_tasks/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="老潘家的潘老师">
-<meta property="og:image" content="/post-images/quiz_two_cv_tasks.png">
+<meta property="og:image" content="https://divertingpan.github.io/post-images/quiz_two_cv_tasks.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://divertingpan.github.io/post/quiz_two_cv_tasks/">
 <meta name="twitter:title" content="两个图像处理问题的实例以及分析思路">
 <meta name="twitter:description" content="这是老潘曾经做过的某个大学笔试题，代码尽可能干净简练并且能够快速解决问题，比较值得记录并且研究。尤其是第二题，在方法的设计上，对于结果的约束需要一些技巧才行，无脑用绝对误差很难行得通。 这些题目没有标准答案和做法，这里只是抛砖引玉，欢迎进一步交流优化改进。 下面是题目和解决思路以及配套完整代码（链接：https://github.com/divertingPan/utility_roo&amp;hellip;">
-<meta name="twitter:image" content="/post-images/quiz_two_cv_tasks.png">
+<meta name="twitter:image" content="https://divertingpan.github.io/post-images/quiz_two_cv_tasks.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" crossorigin="anonymous">
 </head>
 <body class="xxd-page page-post">
@@ -365,6 +365,6 @@ loss = torch.abs(loss_func(img_1, img_2) - loss_func(pred_1, pred_2)) + loss_fun
   <script src="/scripts/site.js"></script>
   
   
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.0 %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

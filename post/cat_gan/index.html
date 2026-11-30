@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <meta name="generator" content="Gridea Pro 1.3.0">
   <title>再进阶 | 利用生成式对抗网络自动生成猫咪图片 · 老潘家的潘老师</title>
   <meta name="description" content="文中所有用到的代码在github中
 本次项目运行环境为Python3.6.8 + PyTorch1.1.0
@@ -37,19 +37,19 @@
 <meta name="description" content="文中所有用到的代码在github中 本次项目运行环境为Python3.6.8 + PyTorch1.1.0 书接上回，我们已经可以通过爬虫海量获取想要的图片，也可以[通过神经网络对图片筛选分类](htt&amp;hellip;">
 <meta name="keywords" content="老潘家的潘老师, 博客">
 <link rel="canonical" href="https://divertingpan.github.io/post/cat_gan/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"再进阶 | 利用生成式对抗网络自动生成猫咪图片","url":"https://divertingpan.github.io/post/cat_gan/","description":"文中所有用到的代码在github中 本次项目运行环境为Python3.6.8 + PyTorch1.1.0 书接上回，我们已经可以通过爬虫海量获取想要的图片，也可以[通过神经网络对图片筛选分类](htt\u0026hellip;","image":"/post-images/cat_gan.jpg","datePublished":"2020-02-18T16:21:30+08:00","dateModified":"2026-11-15T23:01:14+08:00","author":{"@type":"Person","name":"老潘家的潘老师"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"再进阶 | 利用生成式对抗网络自动生成猫咪图片","url":"https://divertingpan.github.io/post/cat_gan/","description":"文中所有用到的代码在github中 本次项目运行环境为Python3.6.8 + PyTorch1.1.0 书接上回，我们已经可以通过爬虫海量获取想要的图片，也可以[通过神经网络对图片筛选分类](htt\u0026hellip;","image":"https://divertingpan.github.io/post-images/cat_gan.jpg","datePublished":"2020-02-18T16:21:30+08:00","dateModified":"2026-11-15T23:01:14+08:00","author":{"@type":"Person","name":"老潘家的潘老师","url":"https://divertingpan.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://divertingpan.github.io/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://divertingpan.github.io","name":"老潘家的潘老师","position":1},{"@type":"ListItem","item":"https://divertingpan.github.io/post/cat_gan/","name":"再进阶 | 利用生成式对抗网络自动生成猫咪图片","position":2}]}</script>
 <meta property="og:title" content="再进阶 | 利用生成式对抗网络自动生成猫咪图片">
 <meta property="og:description" content="文中所有用到的代码在github中 本次项目运行环境为Python3.6.8 + PyTorch1.1.0 书接上回，我们已经可以通过爬虫海量获取想要的图片，也可以[通过神经网络对图片筛选分类](htt&amp;hellip;">
 <meta property="og:url" content="https://divertingpan.github.io/post/cat_gan/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="老潘家的潘老师">
-<meta property="og:image" content="/post-images/cat_gan.jpg">
+<meta property="og:image" content="https://divertingpan.github.io/post-images/cat_gan.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://divertingpan.github.io/post/cat_gan/">
 <meta name="twitter:title" content="再进阶 | 利用生成式对抗网络自动生成猫咪图片">
 <meta name="twitter:description" content="文中所有用到的代码在github中 本次项目运行环境为Python3.6.8 + PyTorch1.1.0 书接上回，我们已经可以通过爬虫海量获取想要的图片，也可以[通过神经网络对图片筛选分类](htt&amp;hellip;">
-<meta name="twitter:image" content="/post-images/cat_gan.jpg">
+<meta name="twitter:image" content="https://divertingpan.github.io/post-images/cat_gan.jpg">
 </head>
 <body class="xxd-page page-post">
   <a class="xxd-sr-only-focusable" href="#main">跳到正文</a>
@@ -572,6 +572,6 @@ for maindir, subdir, file_name_list in os.walk('img/train/cat/'):
   <script src="/scripts/site.js"></script>
   
   
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.0 %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

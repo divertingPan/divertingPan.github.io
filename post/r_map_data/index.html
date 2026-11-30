@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <meta name="generator" content="Gridea Pro 1.3.0">
   <title>猎奇 | 记录如何用R绘制数据地图 · 老潘家的潘老师</title>
   <meta name="description" content="前几天有小伙伴说他最近在做数据可视化的东西，然后话题讨论到如何在地图上做可视化。说到数据处理，很自然的会让我们程序猿想到用R来做，于是潘老师就顺便复习了一下R的基本知识，并且把这一次做数据地图的过程记录一下。
 
@@ -43,19 +43,19 @@
 <meta name="description" content="前几天有小伙伴说他最近在做数据可视化的东西，然后话题讨论到如何在地图上做可视化。说到数据处理，很自然的会让我们程序猿想到用R来做，于是潘老师就顺便复习了一下R的基本知识，并且把这一次做数据地图的过程记录一下。 前期准备 首先说一说&amp;hellip;">
 <meta name="keywords" content="老潘家的潘老师, 博客">
 <link rel="canonical" href="https://divertingpan.github.io/post/r_map_data/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"猎奇 | 记录如何用R绘制数据地图","url":"https://divertingpan.github.io/post/r_map_data/","description":"前几天有小伙伴说他最近在做数据可视化的东西，然后话题讨论到如何在地图上做可视化。说到数据处理，很自然的会让我们程序猿想到用R来做，于是潘老师就顺便复习了一下R的基本知识，并且把这一次做数据地图的过程记录一下。 前期准备 首先说一说\u0026hellip;","image":"/post-images/r_map_data.png","datePublished":"2018-02-13T17:01:09+08:00","dateModified":"2026-11-15T23:06:13+08:00","author":{"@type":"Person","name":"老潘家的潘老师"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"猎奇 | 记录如何用R绘制数据地图","url":"https://divertingpan.github.io/post/r_map_data/","description":"前几天有小伙伴说他最近在做数据可视化的东西，然后话题讨论到如何在地图上做可视化。说到数据处理，很自然的会让我们程序猿想到用R来做，于是潘老师就顺便复习了一下R的基本知识，并且把这一次做数据地图的过程记录一下。 前期准备 首先说一说\u0026hellip;","image":"https://divertingpan.github.io/post-images/r_map_data.png","datePublished":"2018-02-13T17:01:09+08:00","dateModified":"2026-11-15T23:06:13+08:00","author":{"@type":"Person","name":"老潘家的潘老师","url":"https://divertingpan.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://divertingpan.github.io/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://divertingpan.github.io","name":"老潘家的潘老师","position":1},{"@type":"ListItem","item":"https://divertingpan.github.io/post/r_map_data/","name":"猎奇 | 记录如何用R绘制数据地图","position":2}]}</script>
 <meta property="og:title" content="猎奇 | 记录如何用R绘制数据地图">
 <meta property="og:description" content="前几天有小伙伴说他最近在做数据可视化的东西，然后话题讨论到如何在地图上做可视化。说到数据处理，很自然的会让我们程序猿想到用R来做，于是潘老师就顺便复习了一下R的基本知识，并且把这一次做数据地图的过程记录一下。 前期准备 首先说一说&amp;hellip;">
 <meta property="og:url" content="https://divertingpan.github.io/post/r_map_data/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="老潘家的潘老师">
-<meta property="og:image" content="/post-images/r_map_data.png">
+<meta property="og:image" content="https://divertingpan.github.io/post-images/r_map_data.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://divertingpan.github.io/post/r_map_data/">
 <meta name="twitter:title" content="猎奇 | 记录如何用R绘制数据地图">
 <meta name="twitter:description" content="前几天有小伙伴说他最近在做数据可视化的东西，然后话题讨论到如何在地图上做可视化。说到数据处理，很自然的会让我们程序猿想到用R来做，于是潘老师就顺便复习了一下R的基本知识，并且把这一次做数据地图的过程记录一下。 前期准备 首先说一说&amp;hellip;">
-<meta name="twitter:image" content="/post-images/r_map_data.png">
+<meta name="twitter:image" content="https://divertingpan.github.io/post-images/r_map_data.png">
 </head>
 <body class="xxd-page page-post">
   <a class="xxd-sr-only-focusable" href="#main">跳到正文</a>
@@ -411,6 +411,6 @@ leaflet(shape) %&gt;% addTiles() %&gt;%
   <script src="/scripts/site.js"></script>
   
   
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.0 %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

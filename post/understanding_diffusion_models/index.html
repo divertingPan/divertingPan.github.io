@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <meta name="generator" content="Gridea Pro 1.3.0">
   <title>从统一的视角理解扩散模型 · 老潘家的潘老师</title>
   <meta name="description" content="说在最前面：最近扩散模型突然很火，甚至出圈到了那些搞艺术搞绘画的圈子里去了。而且这类模型的表现确实是很惊人，不说那些打着open名义却不开源的公司，单说现在最多人用的stable diffusion，输出效果有目共睹。但是这些模型背后的原理和之前的深度学习思路都不太一样，并且原论文的数学内容又...">
   <meta name="keywords" content="杂谈,计算机视觉">
@@ -33,19 +33,19 @@
 <meta name="description" content="说在最前面：最近扩散模型突然很火，甚至出圈到了那些搞艺术搞绘画的圈子里去了。而且这类模型的表现确实是很惊人，不说那些打着open名义却不开源的公司，单说现在最多人用的stable diffusion，输出效果有目共睹。但是这些模型背后的原理和之前的深度学习思路都不太一样，并且原论文的数学内容又非常浓厚，令人难以下咽。所以，本篇正文内容是来自于非常详尽的推导与解释的论文“**[Understandi&amp;hellip;">
 <meta name="keywords" content="老潘家的潘老师, 博客">
 <link rel="canonical" href="https://divertingpan.github.io/post/understanding_diffusion_models/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从统一的视角理解扩散模型","url":"https://divertingpan.github.io/post/understanding_diffusion_models/","description":"说在最前面：最近扩散模型突然很火，甚至出圈到了那些搞艺术搞绘画的圈子里去了。而且这类模型的表现确实是很惊人，不说那些打着open名义却不开源的公司，单说现在最多人用的stable diffusion，输出效果有目共睹。但是这些模型背后的原理和之前的深度学习思路都不太一样，并且原论文的数学内容又非常浓厚，令人难以下咽。所以，本篇正文内容是来自于非常详尽的推导与解释的论文“**[Understandi\u0026hellip;","image":"/post-images/understanding_diffusion_models.PNG","datePublished":"2022-09-02T19:37:35+08:00","dateModified":"2026-11-15T22:37:56+08:00","author":{"@type":"Person","name":"老潘家的潘老师"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从统一的视角理解扩散模型","url":"https://divertingpan.github.io/post/understanding_diffusion_models/","description":"说在最前面：最近扩散模型突然很火，甚至出圈到了那些搞艺术搞绘画的圈子里去了。而且这类模型的表现确实是很惊人，不说那些打着open名义却不开源的公司，单说现在最多人用的stable diffusion，输出效果有目共睹。但是这些模型背后的原理和之前的深度学习思路都不太一样，并且原论文的数学内容又非常浓厚，令人难以下咽。所以，本篇正文内容是来自于非常详尽的推导与解释的论文“**[Understandi\u0026hellip;","image":"https://divertingpan.github.io/post-images/understanding_diffusion_models.PNG","datePublished":"2022-09-02T19:37:35+08:00","dateModified":"2026-11-15T22:37:56+08:00","author":{"@type":"Person","name":"老潘家的潘老师","url":"https://divertingpan.github.io/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://divertingpan.github.io/images/avatar.png"},"name":"老潘家的潘老师"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://divertingpan.github.io","name":"老潘家的潘老师","position":1},{"@type":"ListItem","item":"https://divertingpan.github.io/post/understanding_diffusion_models/","name":"从统一的视角理解扩散模型","position":2}]}</script>
 <meta property="og:title" content="从统一的视角理解扩散模型">
 <meta property="og:description" content="说在最前面：最近扩散模型突然很火，甚至出圈到了那些搞艺术搞绘画的圈子里去了。而且这类模型的表现确实是很惊人，不说那些打着open名义却不开源的公司，单说现在最多人用的stable diffusion，输出效果有目共睹。但是这些模型背后的原理和之前的深度学习思路都不太一样，并且原论文的数学内容又非常浓厚，令人难以下咽。所以，本篇正文内容是来自于非常详尽的推导与解释的论文“**[Understandi&amp;hellip;">
 <meta property="og:url" content="https://divertingpan.github.io/post/understanding_diffusion_models/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="老潘家的潘老师">
-<meta property="og:image" content="/post-images/understanding_diffusion_models.PNG">
+<meta property="og:image" content="https://divertingpan.github.io/post-images/understanding_diffusion_models.PNG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://divertingpan.github.io/post/understanding_diffusion_models/">
 <meta name="twitter:title" content="从统一的视角理解扩散模型">
 <meta name="twitter:description" content="说在最前面：最近扩散模型突然很火，甚至出圈到了那些搞艺术搞绘画的圈子里去了。而且这类模型的表现确实是很惊人，不说那些打着open名义却不开源的公司，单说现在最多人用的stable diffusion，输出效果有目共睹。但是这些模型背后的原理和之前的深度学习思路都不太一样，并且原论文的数学内容又非常浓厚，令人难以下咽。所以，本篇正文内容是来自于非常详尽的推导与解释的论文“**[Understandi&amp;hellip;">
-<meta name="twitter:image" content="/post-images/understanding_diffusion_models.PNG">
+<meta name="twitter:image" content="https://divertingpan.github.io/post-images/understanding_diffusion_models.PNG">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" crossorigin="anonymous">
 </head>
 <body class="xxd-page page-post">
@@ -839,6 +839,6 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   <script src="/scripts/site.js"></script>
   
   
-<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.3.0 %c · Theme: 3x-ui_vpan v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
